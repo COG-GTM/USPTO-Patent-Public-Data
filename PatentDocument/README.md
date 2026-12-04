@@ -61,7 +61,7 @@ Short list of some of the XML variations handled and improvements made by the Pa
          --outBulk=true        Single file, JSON record per line
          --limit=100           Total Record Limit
          --flat=false          Denormalized/Flat JSON or Objecet Hierarchy
-         --pettyPrint=true     Pretty Print JSON
+         --prettyPrint=true    Pretty Print JSON (only with --outBulk=false; bulk output is always one record per line)
          --stdout=true         Write to Terminal instead of file 
          
 

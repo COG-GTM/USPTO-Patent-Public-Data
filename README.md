@@ -37,6 +37,25 @@ This source code is a work in progress and has not been fully vetted for a produ
 | Classifications | <u>monthly</u> within Master Classification File Dumps |
 </ul>
 
+### Build and run
+Prerequisites: JDK 8 or newer (CI uses JDK 17) and Maven 3.6.3 or newer (required by the assembly plugin that runs during `package`).
+
+```bash
+mvn -B package -DskipTests
+```
+
+This builds every module and copies each module's runtime dependencies into `<module>/target/dependency-jars/`. Leave off `-DskipTests` to also run the unit tests; three `PatentDocument` tests currently fail, which stops the build.
+
+Run the command line tools from the repository root with the module jar and its `dependency-jars` on the classpath, for example:
+
+```bash
+java -Dlog4j.configuration=file:resources/log4j.properties \
+  -cp "BulkDownloader/target/BulkDownloader-0.0.1-SNAPSHOT.jar:BulkDownloader/target/dependency-jars/*" \
+  gov.uspto.bulkdata.cli.Download --source=cpc --available
+```
+
+Use `PatentDocument/target/PatentDocument-0.0.1-SNAPSHOT.jar:PatentDocument/target/dependency-jars/*` for `gov.uspto.patent.TransformerCli`. On Windows use `;` instead of `:` between classpath entries. The tools and their options are listed in the [Bulk Downloader](BulkDownloader/README.md) and [Patent Document](PatentDocument/README.md) READMEs.
+
 ### Other Information
 The United States Department of Commerce (DOC)and the United States Patent and Trademark Office (USPTO) GitHub project code is provided on an ‘as is’ basis without any warranty of any kind, either expressed, implied or statutory, including but not limited to any warranty that the subject software will conform to specifications, any implied warranties of merchantability, fitness for a particular purpose, or freedom from infringement, or any warranty that the documentation, if provided, will conform to the subject software.  DOC and USPTO disclaim all warranties and liabilities regarding third party software, if present in the original software, and distribute it as is.  The user or recipient assumes responsibility for its use. DOC and USPTO have relinquished control of the information and no longer have responsibility to protect the integrity, confidentiality, or availability of the information. 
 

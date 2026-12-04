@@ -35,7 +35,7 @@ Additional sources can be added to sources.xml
      gov.uspto.bulkdata.cli.Download
 
         Options:
-          --available             Display available sources
+          --available             Display available sources (also needs --source, any value: --source=cpc --available)
           --source=cpc            Source provider: [cpc, fda, reetech, google]
           --type=cpc_scheme       Data type: [cpc_scheme, nda, patent_grant, patent_application]
           --limit=1
@@ -58,7 +58,7 @@ Additional sources can be added to sources.xml
           --id=US3931903A1             Display by Patent ID
           --fields=id,title,family     Fields to display
           --out=download/patent.xml    Output to File instead of STDOUT
-          --aps=true                   Viewing a Greenbook Patent
+          --aps=true                   Viewing a Greenbook Patent (leave off or use --aps=false for XML bulk files such as ipa/ipg zips)
           
        Fields:
           raw        Display raw Document
@@ -75,9 +75,10 @@ Additional sources can be added to sources.xml
           family
         
 ##### Dump a single Patent XML Document by location in zipfile; the 3rd document:
-     gov.uspto.bulkdata.cli.Look --source="download/ipa150305.zip" --num=3 --fields=xml --out=download/patent.xml
+     gov.uspto.bulkdata.cli.Look --source="download/ipa150305.zip" --num=3 --fields=raw --out=download/patent.xml
 
 ##### Dump a single Patent XML Document by ID (note it may be slow as it parse each document to check its id):
-     gov.uspto.bulkdata.cli.Look --source="download/ipa150305.zip" --id=US3931903A1 --fields=xml --out=download/patent.xml
+     gov.uspto.bulkdata.cli.Look --source="download/ipa150305.zip" --id=US3931903A1 --fields=raw --out=download/patent.xml
      # id requirements: country code, patent id without leading zero, and kind code.
+     # The output file starts with a "Patent RAW:" label line; delete that line before parsing it as XML.
      

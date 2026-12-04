@@ -38,7 +38,7 @@ This source code is a work in progress and has not been fully vetted for a produ
 </ul>
 
 ### Build and run
-Prerequisites: JDK 8 or newer (CI uses JDK 17) and Maven 3.
+Prerequisites: JDK 8 or newer (CI uses JDK 17) and Maven 3.6.3 or newer (required by the assembly plugin that runs during `package`).
 
 ```bash
 mvn -B package -DskipTests

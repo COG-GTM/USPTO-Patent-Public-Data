@@ -80,4 +80,5 @@ Additional sources can be added to sources.xml
 ##### Dump a single Patent XML Document by ID (note it may be slow as it parse each document to check its id):
      gov.uspto.bulkdata.cli.Look --source="download/ipa150305.zip" --id=US3931903A1 --fields=raw --out=download/patent.xml
      # id requirements: country code, patent id without leading zero, and kind code.
+     # The output file starts with a "Patent RAW:" label line; delete that line before parsing it as XML.
      
